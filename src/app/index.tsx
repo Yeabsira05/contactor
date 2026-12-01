@@ -69,12 +69,11 @@ export default function ContactsScreen() {
       .finally(() => setIsLoading(false));
   }, [loadContacts]);
 
-  // we keep only contacts whose name or phone number contains the search text
+  // we keep only contacts whose name contains the search text
   const query = search.trim().toLowerCase();
   const filtered = contacts.filter(
     ({ contact }) =>
-      contact.name.toLowerCase().includes(query) ||
-      contact.phoneNumber.includes(query),
+      contact.name.toLowerCase().includes(query),
   );
   const sections = groupByLetter(filtered);
 
@@ -97,7 +96,7 @@ export default function ContactsScreen() {
       );
     }
     if (contacts.length > 0) {
-      // there are contacts, but none match the search :c
+      // there are contacts, but none match the search
       return (
         <Text
           style={[styles.empty, styles.mutedText]}

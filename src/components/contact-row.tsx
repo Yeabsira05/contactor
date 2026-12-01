@@ -6,7 +6,7 @@ type ContactRowProps = {
   contact: Contact;
 };
 
-// jsut ine line in the contacts list: avatar on the left, name and number on the right
+// just one line in the contacts list: avatar on the left, name on the right
 // NOT tappable yet, once the contact detail screen exists, we can wrap this in a <Link>
 export function ContactRow({ contact }: ContactRowProps) {
   const isDark = useColorScheme() === 'dark';
@@ -21,12 +21,6 @@ export function ContactRow({ contact }: ContactRowProps) {
         >
           {contact.name}
         </Text>
-        {/* only show the phone number line if there is one */}
-        {contact.phoneNumber ? (
-          <Text style={styles.phone} numberOfLines={1}>
-            {contact.phoneNumber}
-          </Text>
-        ) : null}
       </View>
     </View>
   );
@@ -46,10 +40,5 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 17,
     fontWeight: '500',
-  },
-  phone: {
-    fontSize: 14,
-    color: '#8E8E93',
-    marginTop: 2,
   },
 });
