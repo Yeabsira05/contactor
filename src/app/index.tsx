@@ -1,4 +1,4 @@
-import { ContactRow } from '@/components/contact-row';
+import { ContactRow } from '@/components/contacts/contact-row/contact-row';
 import { useContactStore } from '@/stores/use-contactor-store';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';

@@ -8,7 +8,7 @@ const AVATAR_COLORS = [
   '#24C1E0',
 ];
 
-// we pick a colour based on the name, so the same person always gets the same colour
+// We pick a colour based on the name, so the same person always gets the same colour
 // TODO: Change hash Anna and Nana get different colors?
 export function getColor(name: string) {
   let total = 0;
