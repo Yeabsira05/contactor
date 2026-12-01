@@ -1,6 +1,6 @@
 import { ContactRow } from '@/components/contact-row';
 import { useContactStore } from '@/stores/use-contactor-store';
-import type { SavedContact } from '@/types/contact';
+import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
@@ -22,29 +22,6 @@ const SAMPLE_CONTACTS = [
   { name: 'Ryan Gosling', phoneNumber: '172-1923', photo: '' },
   { name: 'Carl', phoneNumber: '010-6769', photo: '' },
 ];
-
-// we sort contacts A–Z and group them under their first letter:
-// [{ title: "A", data: [Ada] }, { title: "C", data: [Carl] }, ...]
-function groupByLetter(contacts: SavedContact[]) {
-  const sorted = [...contacts].sort((a, b) =>
-    a.contact.name.localeCompare(b.contact.name),
-  );
-
-  const sections: { title: string; data: SavedContact[] }[] = [];
-  for (const saved of sorted) {
-    const firstChar = saved.contact.name.trim()[0]?.toUpperCase() ?? '#';
-    // names starting with a number or symbol go under '#'
-    const letter = /\p{L}/u.test(firstChar) ? firstChar : '#';
-
-    const lastSection = sections[sections.length - 1];
-    if (lastSection && lastSection.title === letter) {
-      lastSection.data.push(saved);
-    } else {
-      sections.push({ title: letter, data: [saved] });
-    }
-  }
-  return sections;
-}
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
@@ -70,10 +47,7 @@ export default function ContactsScreen() {
   }, [loadContacts]);
 
   // we keep only contacts whose name contains the search text
-  const query = search.trim().toLowerCase();
-  const filtered = contacts.filter(({ contact }) =>
-    contact.name.toLowerCase().includes(query),
-  );
+  const filtered = searchByName(contacts, search);
   const sections = groupByLetter(filtered);
 
   async function addSampleContacts() {
