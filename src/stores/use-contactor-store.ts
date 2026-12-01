@@ -1,11 +1,11 @@
-import { create } from "zustand";
-import type { Contact, SavedContact } from "@/types/contact";
+import { create } from 'zustand';
+import type { Contact, SavedContact } from '@/types/contact';
 import {
   saveContact,
   loadContacts,
   updateContactFile,
   deleteContactFile,
-} from "@/services/contact-storage";
+} from '@/services/contact-storage';
 
 // Define the shape of the store's data
 type ContactStore = {
@@ -45,7 +45,7 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     );
 
     if (!existingContact) {
-      throw new Error("Contact not found.");
+      throw new Error('Contact not found.');
     }
 
     // Update the file before updating state.
@@ -69,7 +69,7 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     );
 
     if (!existingContact) {
-      throw new Error("Contact not found.");
+      throw new Error('Contact not found.');
     }
 
     // Remove its file first.

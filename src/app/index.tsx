@@ -71,9 +71,8 @@ export default function ContactsScreen() {
 
   // we keep only contacts whose name contains the search text
   const query = search.trim().toLowerCase();
-  const filtered = contacts.filter(
-    ({ contact }) =>
-      contact.name.toLowerCase().includes(query),
+  const filtered = contacts.filter(({ contact }) =>
+    contact.name.toLowerCase().includes(query),
   );
   const sections = groupByLetter(filtered);
 
