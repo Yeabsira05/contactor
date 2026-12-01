@@ -1,25 +1,28 @@
-import { Pressable, Text } from "react-native";
-import styles from "./action-button.styles";
+import { Pressable, Text } from 'react-native';
+import styles from './action-button.styles';
 
-// Controls backgroundcolor and default label
-type ActionButtonVariant = "create" | "edit" | "delete" | "default";
+// Variant must be one of these four strings
+type ActionButtonVariant = 'create' | 'edit' | 'delete' | 'default';
 
 interface ActionButtonProps {
   onPress: () => void;
   compact?: boolean;
-  variant?: ActionButtonVariant;
-  label?: string;
+  variant?: ActionButtonVariant; // chooses the apperance / styling
+  label?: string; // chooses the visible text
 }
+
+// This object provides a fallback label for every variant.
+// Record ensures each variant has a string value.
 const defaultLabels: Record<ActionButtonVariant, string> = {
-  create: "Create",
-  edit: "Edit",
-  delete: "Delete",
-  default: "OK",
+  create: 'Create',
+  edit: 'Edit',
+  delete: 'Delete',
+  default: 'OK',
 };
 
 export function ActionButton({
   onPress,
-  variant = "default",
+  variant = 'default',
   compact = false, // headerbuttons, can be changed to size later similar to variant
   label,
 }: ActionButtonProps) {
@@ -34,7 +37,7 @@ export function ActionButton({
         compact && styles.compact,
       ]}
     >
-      <Text style={[styles.text, variant === "default" && styles.defaultText]}>
+      <Text style={[styles.text, variant === 'default' && styles.defaultText]}>
         {label ?? defaultLabels[variant]}
       </Text>
     </Pressable>
