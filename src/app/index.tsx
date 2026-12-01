@@ -1,33 +1,22 @@
+import { SectionHeader } from '@/components/common/section-header/section-header';
+import { ContactListEmpty } from '@/components/contacts/contact-list-empty/contact-list-empty';
 import { ContactRow } from '@/components/contacts/contact-row/contact-row';
 import { useContactStore } from '@/stores/use-contactor-store';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
-  Pressable,
   SectionList,
   StyleSheet,
   Text,
   TextInput,
   useColorScheme,
-  View,
 } from 'react-native';
-
-// random people, only used by the "Add sample contacts" button while developing
-const SAMPLE_CONTACTS = [
-  { name: 'Ada Lovelace', phoneNumber: '555-0101', photo: '' },
-  { name: 'Scrooge McDuck', phoneNumber: '123-4578', photo: '' },
-  { name: 'Katniss Everdeen', phoneNumber: '192-2818', photo: '' },
-  { name: 'Ryan Gosling', phoneNumber: '172-1923', photo: '' },
-  { name: 'Carl', phoneNumber: '010-6769', photo: '' },
-];
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
   const contacts = useContactStore((state) => state.contacts);
   const loadContacts = useContactStore((state) => state.loadContacts);
-  const addContact = useContactStore((state) => state.addContact);
 
   // the local state: things only this screen cares about
   const [search, setSearch] = useState('');
@@ -35,7 +24,6 @@ export default function ContactsScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const isDark = useColorScheme() === 'dark';
-  const textColor = isDark ? 'white' : 'black';
 
   // we load the saved contacts from the phone once, when the screen first appears
   useEffect(() => {
@@ -50,50 +38,6 @@ export default function ContactsScreen() {
   const filtered = searchByName(contacts, search);
   const sections = groupByLetter(filtered);
 
-  async function addSampleContacts() {
-    for (const sample of SAMPLE_CONTACTS) {
-      await addContact(sample);
-    }
-  }
-
-  // what we show when the list is empty
-  function renderEmpty() {
-    if (isLoading) {
-      return <ActivityIndicator style={styles.empty} />;
-    }
-    if (error) {
-      return (
-        <Text
-          style={[styles.empty, styles.mutedText]}
-        >{`Couldn't load contacts: ${error}`}</Text>
-      );
-    }
-    if (contacts.length > 0) {
-      // there are contacts, but none match the search
-      return (
-        <Text
-          style={[styles.empty, styles.mutedText]}
-        >{`No results for "${search}"`}</Text>
-      );
-    }
-    return (
-      <View style={styles.empty}>
-        <Text style={[styles.emptyTitle, { color: textColor }]}>
-          No contacts yet
-        </Text>
-        <Text style={styles.mutedText}>
-          Contacts you add will show up here.
-        </Text>
-        {/* __DEV__ is true only while developing, so real users never see this button, what a win */}
-        {__DEV__ ? (
-          <Pressable style={styles.devButton} onPress={addSampleContacts}>
-            <Text style={styles.devButtonText}>Add sample contacts</Text>
-          </Pressable>
-        ) : null}
-      </View>
-    );
-  }
-
   return (
     <>
       {/* this sets the big "Contacts" title in the header bar */}
@@ -104,11 +48,7 @@ export default function ContactsScreen() {
         keyExtractor={(item) => item.uuid}
         renderItem={({ item }) => <ContactRow contact={item.contact} />}
         renderSectionHeader={({ section }) => (
-          <Text
-            style={[styles.sectionHeader, isDark && styles.sectionHeaderDark]}
-          >
-            {section.title}
-          </Text>
+          <SectionHeader title={section.title} />
         )}
         ListHeaderComponent={
           <TextInput
@@ -121,7 +61,14 @@ export default function ContactsScreen() {
             clearButtonMode="while-editing"
           />
         }
-        ListEmptyComponent={renderEmpty}
+        ListEmptyComponent={
+          <ContactListEmpty
+            isLoading={isLoading}
+            error={error}
+            search={search}
+            hasContacts={contacts.length > 0}
+          />
+        }
         ListFooterComponent={
           contacts.length > 0 ? (
             <Text style={[styles.footer, styles.mutedText]}>
@@ -156,42 +103,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#1C1C1E',
     color: 'white',
   },
-  sectionHeader: {
-    paddingHorizontal: 16,
-    paddingVertical: 4,
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#8E8E93',
-    backgroundColor: '#F2F2F7',
-  },
   sectionHeaderDark: {
     backgroundColor: '#1C1C1E',
-  },
-  empty: {
-    marginTop: 80,
-    alignItems: 'center',
-    textAlign: 'center',
-    gap: 8,
-    paddingHorizontal: 32,
-  },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: '600',
   },
   mutedText: {
     color: '#8E8E93',
     fontSize: 15,
-  },
-  devButton: {
-    marginTop: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 10,
-    backgroundColor: '#208AEF',
-  },
-  devButtonText: {
-    color: 'white',
-    fontWeight: '600',
   },
   footer: {
     textAlign: 'center',

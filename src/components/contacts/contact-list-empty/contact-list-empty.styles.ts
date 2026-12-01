@@ -6,8 +6,4 @@ export default StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 32,
   },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: '600',
-  },
 });
