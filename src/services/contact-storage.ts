@@ -1,9 +1,9 @@
-import { Directory, Paths, File } from "expo-file-system";
-import type { Contact, SavedContact } from "@/types/contact";
-import * as Crypto from "expo-crypto";
+import { Directory, Paths, File } from 'expo-file-system';
+import type { Contact, SavedContact } from '@/types/contact';
+import * as Crypto from 'expo-crypto';
 
 // Reference a "contacts" folder inside the app's existing documents directory.
-const contactsDirectory = new Directory(Paths.document, "contacts");
+const contactsDirectory = new Directory(Paths.document, 'contacts');
 
 // Create the folder when this function is called
 export function ensureContactsDirectory() {
@@ -23,7 +23,7 @@ export async function saveContact(contact: Contact) {
     .trim()
     .toLowerCase()
     // Turn "John Smith" into "john-smith".
-    .replace(/[^\p{L}\p{N}-]+/gu, "-");
+    .replace(/[^\p{L}\p{N}-]+/gu, '-');
 
   const fileName = `${safeName}-${uuid}.json`;
 
@@ -46,14 +46,14 @@ export async function updateContactFile(
 ) {
   const oldFile = new File(contactsDirectory, oldFileName);
   if (!oldFile.exists) {
-    throw new Error("Cannot update: contact file does not exist.");
+    throw new Error('Cannot update: contact file does not exist.');
   }
 
   // Build the filename for the updatedname
   const safeName = updatedContact.name
     .trim()
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}-]+/gu, "-");
+    .replace(/[^\p{L}\p{N}-]+/gu, '-');
 
   // Keep the Same UUID
   const fileName = `${safeName}-${uuid}.json`;
@@ -95,7 +95,7 @@ export async function loadContacts(): Promise<SavedContact[]> {
 
   for (const item of items) {
     // only read JSON files, not folders.
-    if (!(item instanceof File) || !item.name.endsWith(".json")) {
+    if (!(item instanceof File) || !item.name.endsWith('.json')) {
       continue;
     }
 
@@ -113,23 +113,23 @@ export async function loadContacts(): Promise<SavedContact[]> {
     const data: unknown = JSON.parse(text);
 
     // First check the data is an object
-    if (typeof data !== "object" || data === null) {
+    if (typeof data !== 'object' || data === null) {
       throw new Error(`Invalid contact data: ${item.name}`);
     }
 
     // Check name exists and is a string.
-    if (!("name" in data) || typeof data.name !== "string") {
+    if (!('name' in data) || typeof data.name !== 'string') {
       throw new Error(`Invalid contact name: ${item.name}`);
     }
 
     // Check that a phone number exists and is a string.
-    if (!("phoneNumber" in data) || typeof data.phoneNumber !== "string") {
+    if (!('phoneNumber' in data) || typeof data.phoneNumber !== 'string') {
       throw new Error(`Invalid contact phone number: ${item.name}`);
     }
 
     // Check that a photo field exists and is a string.
     // An empty string is allowed.
-    if (!("photo" in data) || typeof data.photo !== "string") {
+    if (!('photo' in data) || typeof data.photo !== 'string') {
       throw new Error(`Invalid contact photo: ${item.name}`);
     }
 
