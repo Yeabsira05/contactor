@@ -1,3 +1,4 @@
+import { placeholderText } from '@/styles/colors';
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
@@ -6,7 +7,7 @@ export default StyleSheet.create({
     paddingVertical: 4,
     fontSize: 13,
     fontWeight: '600',
-    color: '#8E8E93',
+    color: placeholderText,
     backgroundColor: '#F2F2F7',
   },
   headerDark: {

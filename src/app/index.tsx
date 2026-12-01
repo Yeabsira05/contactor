@@ -1,17 +1,13 @@
+import { SearchBar } from '@/components/common/search-bar/search-bar';
 import { SectionHeader } from '@/components/common/section-header/section-header';
 import { ContactListEmpty } from '@/components/contacts/contact-list-empty/contact-list-empty';
 import { ContactRow } from '@/components/contacts/contact-row/contact-row';
 import { useContactStore } from '@/stores/use-contactor-store';
+import { placeholderText } from '@/styles/colors';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import {
-  SectionList,
-  StyleSheet,
-  Text,
-  TextInput,
-  useColorScheme,
-} from 'react-native';
+import { SectionList, StyleSheet, Text, useColorScheme } from 'react-native';
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
@@ -51,15 +47,7 @@ export default function ContactsScreen() {
           <SectionHeader title={section.title} />
         )}
         ListHeaderComponent={
-          <TextInput
-            style={[styles.search, isDark && styles.searchDark]}
-            placeholder="Search"
-            placeholderTextColor="#8E8E93"
-            value={search}
-            onChangeText={setSearch}
-            autoCorrect={false}
-            clearButtonMode="while-editing"
-          />
+          <SearchBar value={search} onChangeText={setSearch} />
         }
         ListEmptyComponent={
           <ContactListEmpty
@@ -89,25 +77,8 @@ export default function ContactsScreen() {
 }
 
 const styles = StyleSheet.create({
-  search: {
-    marginHorizontal: 16,
-    marginVertical: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 10,
-    fontSize: 17,
-    backgroundColor: '#EFEFF0',
-    color: 'black',
-  },
-  searchDark: {
-    backgroundColor: '#1C1C1E',
-    color: 'white',
-  },
-  sectionHeaderDark: {
-    backgroundColor: '#1C1C1E',
-  },
   mutedText: {
-    color: '#8E8E93',
+    color: placeholderText,
     fontSize: 15,
   },
   footer: {
