@@ -7,7 +7,7 @@ import { placeholderText } from '@/styles/colors';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { SectionList, StyleSheet, Text, useColorScheme } from 'react-native';
+import { SectionList, StyleSheet, Text } from 'react-native';
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
@@ -18,8 +18,6 @@ export default function ContactsScreen() {
   const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const isDark = useColorScheme() === 'dark';
 
   // we load the saved contacts from the phone once, when the screen first appears
   useEffect(() => {
