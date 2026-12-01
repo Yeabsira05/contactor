@@ -56,6 +56,8 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     );
 
     set((state) => ({
+      // Does this contact’s UUID match the one we’re editing
+      // if it matches it puts the updatedcontact in new array or else the saved contact in new array
       contacts: state.contacts.map((savedContact) =>
         savedContact.uuid === uuid ? updatedContact : savedContact,
       ),
