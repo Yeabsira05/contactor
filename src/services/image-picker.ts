@@ -27,6 +27,7 @@ export async function fromCamera(): Promise<string | null> {
     allowsMultipleSelection: false,
     aspect: [1, 1],
     quality: 0.5,
+    shape: 'oval', //android only
   });
 
   if (!result.canceled) {
@@ -63,6 +64,7 @@ export async function fromLibrary(): Promise<string | null> {
     allowsMultipleSelection: false,
     aspect: [1, 1],
     quality: 0.5,
+    shape: 'oval', //android only
   });
 
   if (!result.canceled) {
