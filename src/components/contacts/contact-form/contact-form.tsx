@@ -1,4 +1,4 @@
-import { ActionButton } from '@/components/common/action-button/action-button';
+import { ActionButton } from '@/common/action-button/action-button';
 import type { Contact } from '@/types/contact';
 import { useState } from 'react';
 import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
