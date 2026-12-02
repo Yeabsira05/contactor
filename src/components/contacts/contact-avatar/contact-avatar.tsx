@@ -1,3 +1,4 @@
+import { getColor, getInitials } from '@/utils/avatar';
 import { Image } from 'expo-image';
 import { StyleSheet, Text, View } from 'react-native';
 

@@ -1,4 +1,4 @@
-import { ContactAvatar } from '@/components/contact-avatar';
+import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import type { Contact } from '@/types/contact';
 import { Link } from 'expo-router';
 import {
