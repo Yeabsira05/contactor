@@ -1,22 +1,32 @@
 import * as ImagePicker from 'expo-image-picker';
-import { Alert } from 'react-native';
+import { Alert, Linking } from 'react-native';
 
 export async function fromCamera(): Promise<string | null> {
   const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
   if (!permissionResult.granted) {
-    // If we want message statuses it would go here goes here "permissionResult.status"
-    Alert.alert(
-      'Permission required!',
-      'Permission to access the camera is required.',
-    );
+    if (!permissionResult.canAskAgain) {
+      Alert.alert(
+        'Permission required!', // title
+        'Permission to access the camera is required if you want to use this feature',
+        [
+          { text: 'Open settings', onPress: () => Linking.openSettings() },
+          { text: 'Cancel', style: 'cancel' },
+        ],
+      );
+    } else {
+      Alert.alert(
+        'Permission required!', // title
+        'Permission to access the camera is required.',
+      );
+    }
     return null;
   }
 
   const result = await ImagePicker.launchCameraAsync({
     allowsEditing: true,
     allowsMultipleSelection: false,
-    aspect: [1, 1], // for testing, set later to something that makes more sense
-    quality: 1,
+    aspect: [1, 1],
+    quality: 0.5,
   });
 
   if (!result.canceled) {
@@ -30,18 +40,29 @@ export async function fromLibrary(): Promise<string | null> {
   const permissionResult =
     await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permissionResult.granted) {
-    Alert.alert(
-      'Permission required!',
-      'Permission to access the media library is required.',
-    );
+    if (!permissionResult.canAskAgain) {
+      Alert.alert(
+        'Permission required!',
+        'Permission to access the media library is required.',
+        [
+          { text: 'Open settings', onPress: () => Linking.openSettings() },
+          { text: 'Cancel', style: 'cancel' },
+        ],
+      );
+    } else {
+      Alert.alert(
+        'Permission required!',
+        'Permission to access the media library is required.',
+      );
+    }
     return null;
   }
 
   const result = await ImagePicker.launchImageLibraryAsync({
     allowsEditing: true,
     allowsMultipleSelection: false,
-    aspect: [1, 1], // for testing, set later to something that makes more sense
-    quality: 1,
+    aspect: [1, 1],
+    quality: 0.5,
   });
 
   if (!result.canceled) {
