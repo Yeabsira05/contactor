@@ -128,7 +128,9 @@ export default function ContactsScreen() {
       <SectionList
         sections={sections}
         keyExtractor={(item) => item.uuid}
-        renderItem={({ item }) => <ContactRow contact={item.contact} />}
+        renderItem={({ item }) => (
+          <ContactRow uuid={item.uuid} contact={item.contact} />
+        )}
         renderSectionHeader={({ section }) => (
           <Text
             style={[styles.sectionHeader, isDark && styles.sectionHeaderDark]}

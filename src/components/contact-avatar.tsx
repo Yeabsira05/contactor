@@ -17,7 +17,7 @@ const AVATAR_COLORS = [
   '#24C1E0',
 ];
 
-// Turn "Ada Lovelace" into "AL".
+// turn "Ada Lovelace" into "AL".
 function getInitials(name: string) {
   const words = name.trim().split(/\s+/).filter(Boolean);
   const first = words[0]?.[0] ?? '?';
