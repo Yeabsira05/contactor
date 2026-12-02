@@ -1,9 +1,10 @@
 import { ActionButton } from '@/common/action-button/action-button';
+import { fromCamera, fromLibrary } from '@/services/image-picker';
 import type { Contact } from '@/types/contact';
+import { validateContact } from '@/utils/validate';
 import { useState } from 'react';
 import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
 import styles from './contact-form.styles';
-import { fromCamera, fromLibrary } from '@/services/image-picker';
 
 type ContactFormProps = {
   initialValues?: Contact;
@@ -21,7 +22,7 @@ export function ContactForm({
   const [photo, setPhoto] = useState(initialValues.photo);
   const [isSaving, setIsSaving] = useState(false);
   const [nameError, setNameError] = useState('');
-  const [phoneNumberError, setPhonenumberError] = useState('');
+  const [phoneNumberError, setPhoneNumberError] = useState('');
   const [saveError, setSaveError] = useState('');
 
   async function selectPhoto(source: 'camera' | 'library') {
@@ -66,23 +67,25 @@ export function ContactForm({
     const cleanName = name.trim();
     const cleanPhoneNumber = phoneNumber.trim();
 
-    setNameError(cleanName === '' ? 'Please enter a contact name' : '');
-    setPhonenumberError(
-      cleanPhoneNumber === '' ? 'Please enter a phone number' : '',
-    );
+    const contact: Contact = {
+      name: cleanName,
+      phoneNumber: cleanPhoneNumber,
+      photo,
+    };
 
-    // Stop if either required field is empty.
-    if (cleanName === '' || cleanPhoneNumber === '') return;
+    const errors = validateContact(contact);
+    // Set or clear error messages
+    setNameError(errors.name?.message ?? '');
+    setPhoneNumberError(errors.phoneNumber?.message ?? '');
+
+    // Stop if there are any errors
+    if (Object.keys(errors).length > 0) return;
 
     setIsSaving(true);
 
     try {
       // wait for the parent to save successfully
-      await onSave({
-        name: cleanName,
-        phoneNumber: cleanPhoneNumber,
-        photo,
-      });
+      await onSave(contact);
     } catch (error) {
       console.error('Contact save failed:', error);
       setSaveError(
@@ -148,7 +151,7 @@ export function ContactForm({
           setPhoneNumber(text);
 
           if (text.trim() !== '') {
-            setPhonenumberError('');
+            setPhoneNumberError('');
           }
         }}
         placeholder="Enter a phone number"
