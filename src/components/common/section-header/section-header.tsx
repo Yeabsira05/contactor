@@ -1,9 +1,9 @@
 import { Text, useColorScheme } from 'react-native';
 import styles from './section-header.styles';
 
-interface SectionHeaderProps {
+type SectionHeaderProps = {
   title: string;
-}
+};
 export function SectionHeader({ title }: SectionHeaderProps) {
   const isDark = useColorScheme() === 'dark';
   return (
