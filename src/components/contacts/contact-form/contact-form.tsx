@@ -3,6 +3,7 @@ import type { Contact } from '@/types/contact';
 import { useState } from 'react';
 import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
 import styles from './contact-form.styles';
+import { fromCamera, fromLibrary } from '@/services/image-picker';
 
 type ContactFormProps = {
   initialValues?: Contact;
@@ -23,23 +24,32 @@ export function ContactForm({
   const [phoneNumberError, setPhonenumberError] = useState('');
   const [saveError, setSaveError] = useState('');
 
+  async function selectPhoto(source: 'camera' | 'library') {
+    try {
+      const uri =
+        source === 'camera' ? await fromCamera() : await fromLibrary();
+
+      // Keep the exisitng photo if the user cancels or denies permisson.
+      if (uri !== null) {
+        setPhoto(uri);
+      }
+    } catch {
+      Alert.alert('Could not select photo', 'Please try again.');
+    }
+  }
+
   function showPhotoOptions() {
     Alert.alert('Contact photo', 'Choose a photo source', [
       {
         text: 'Take photo',
         onPress: () => {
-          // TODO: connect korris camera hook here
-          Alert.alert('Camera', 'Camera selection is not connced yet.');
+          void selectPhoto('camera');
         },
       },
       {
         text: 'Choose from library',
         onPress: () => {
-          // TODO: need dat hook
-          Alert.alert(
-            'Photo library',
-            'Library selection is not connected yet.',
-          );
+          void selectPhoto('library');
         },
       },
       {
@@ -73,9 +83,13 @@ export function ContactForm({
         phoneNumber: cleanPhoneNumber,
         photo,
       });
-    } catch {
-      // Keep the entered values so the user can try again.
-      setSaveError('Could not save the contact. Please try again.');
+    } catch (error) {
+      console.error('Contact save failed:', error);
+      setSaveError(
+        error instanceof Error
+          ? error.message
+          : 'Could not save the contact. Please try again.',
+      );
     } finally {
       setIsSaving(false);
     }
