@@ -1,6 +1,7 @@
 import { Directory, Paths, File } from 'expo-file-system';
 import type { Contact, SavedContact } from '@/types/contact';
 import * as Crypto from 'expo-crypto';
+import { saveContactPhoto } from '@/services/photo-storage';
 
 // Reference a "contacts" folder inside the app's existing documents directory.
 const contactsDirectory = new Directory(Paths.document, 'contacts');
@@ -14,6 +15,11 @@ export function ensureContactsDirectory() {
 // Save a new contact as a JSON file
 export async function saveContact(contact: Contact) {
   ensureContactsDirectory();
+
+  const contactToSave: Contact = {
+    ...contact,
+    photo: await saveContactPhoto(contact.photo),
+  };
 
   // Generate a unique identifier for this new contact
   const uuid = Crypto.randomUUID();
@@ -32,10 +38,10 @@ export async function saveContact(contact: Contact) {
 
   // Create the file, then write the contact as JSON text
   file.create();
-  await file.write(JSON.stringify(contact));
+  await file.write(JSON.stringify(contactToSave));
 
   // Return informaiton we can use later to find this contact info
-  return { uuid, fileName, contact };
+  return { uuid, fileName, contact: contactToSave };
 }
 
 // Update a saved contact
@@ -48,6 +54,11 @@ export async function updateContactFile(
   if (!oldFile.exists) {
     throw new Error('Cannot update: contact file does not exist.');
   }
+
+  const contactToSave: Contact = {
+    ...updatedContact,
+    photo: await saveContactPhoto(updatedContact.photo),
+  };
 
   // Build the filename for the updatedname
   const safeName = updatedContact.name
@@ -65,14 +76,14 @@ export async function updateContactFile(
     file.create();
   }
 
-  await file.write(JSON.stringify(updatedContact));
+  await file.write(JSON.stringify(contactToSave));
 
   // Remove the old file only if the filename changed
   if (oldFileName !== fileName) {
     oldFile.delete();
   }
 
-  return { uuid, fileName, contact: updatedContact };
+  return { uuid, fileName, contact: contactToSave };
 }
 
 // Delete a saved contact's JSON file using its filename.
