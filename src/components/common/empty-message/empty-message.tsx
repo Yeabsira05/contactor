@@ -1,11 +1,11 @@
 import { StyleProp, Text, TextStyle, View, ViewStyle } from 'react-native';
 import styles from './empty-message.styles';
 
-interface EmptyMessageProps {
+type EmptyMessageProps = {
   message: string;
   viewStyle?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
-}
+};
 
 export function EmptyMessage({
   message,

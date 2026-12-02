@@ -2,12 +2,12 @@ import { EmptyMessage } from '@/common/empty-message/empty-message';
 import { ActivityIndicator } from 'react-native';
 import styles from './contact-list-empty.styles';
 
-interface ContactListEmptyProps {
+type ContactListEmptyProps = {
   isLoading: boolean;
   error: string | null;
   search: string;
   hasContacts: boolean;
-}
+};
 
 export function ContactListEmpty({
   isLoading,
