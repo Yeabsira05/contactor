@@ -9,6 +9,7 @@ interface ActionButtonProps {
   compact?: boolean;
   variant?: ActionButtonVariant; // chooses the apperance / styling
   label?: string; // chooses the visible text
+  disabled?: boolean;
 }
 
 // This object provides a fallback label for every variant.
@@ -25,6 +26,7 @@ export function ActionButton({
   variant = 'default',
   compact = false, // headerbuttons, can be changed to size later similar to variant
   label,
+  disabled = false,
 }: ActionButtonProps) {
   return (
     <Pressable
@@ -35,6 +37,7 @@ export function ActionButton({
         styles[variant],
         pressed && styles.pressed,
         compact && styles.compact,
+        disabled && { opacity: 0.5 },
       ]}
     >
       <Text style={[styles.text, variant === 'default' && styles.defaultText]}>

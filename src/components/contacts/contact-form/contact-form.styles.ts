@@ -1,44 +1,54 @@
-import { createGreen, deleteRed, editBlue, neutralGray } from '@/styles/colors';
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
-  base: {
-    paddingHorizontal: 16,
-    minHeight: 44,
-    borderRadius: 6,
+  container: {
+    gap: 8,
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#777',
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: '#fff',
+    color: '#111',
+  },
+  error: {
+    color: '#b00020',
+  },
+  buttons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 12,
+    marginTop: 16,
+  },
+  photoButton: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    gap: 8,
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    overflow: 'hidden',
+    backgroundColor: '#e8edf5',
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: 1,
   },
-  create: {
-    backgroundColor: createGreen,
+  photo: {
+    width: '100%',
+    height: '100%',
   },
-  edit: {
-    backgroundColor: editBlue,
+  avatarPlaceholder: {
+    fontSize: 36,
   },
-  delete: {
-    backgroundColor: deleteRed,
-  },
-  // Outlined, neutral look: for Cancel / secondary actions
-  default: {
-    backgroundColor: 'white',
-    borderWidth: 1,
-    borderColor: neutralGray,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  text: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  // Text color for the outlined default variant (others use white text)
-  defaultText: {
-    color: neutralGray,
-  },
-  compact: {
-    paddingHorizontal: 10,
-    minHeight: 38,
-    fontSize: 13,
+  photoLabel: {
+    color: '#1565c0',
+    fontWeight: '600',
   },
 });

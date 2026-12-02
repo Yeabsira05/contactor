@@ -1,18 +1,12 @@
-import { Contact } from '@/types/contact';
-import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
-import styles from './contact-form-styles';
 import { ActionButton } from '@/components/common/action-button/action-button';
-
-type ContactFormValues = {
-  name: string;
-  phoneNumber: string;
-  photo: string;
-};
+import type { Contact } from '@/types/contact';
+import { useState } from 'react';
+import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
+import styles from './contact-form.styles';
 
 type ContactFormProps = {
-  initialValues?: ContactFormValues;
-  onSave: (values: ContactFormValues) => void;
+  initialValues?: Contact;
+  onSave: (values: Contact) => Promise<void>;
   onCancel: () => void;
 };
 
@@ -24,10 +18,41 @@ export function ContactForm({
   const [name, setName] = useState(initialValues.name);
   const [phoneNumber, setPhoneNumber] = useState(initialValues.phoneNumber);
   const [photo, setPhoto] = useState(initialValues.photo);
+  const [isSaving, setIsSaving] = useState(false);
   const [nameError, setNameError] = useState('');
   const [phoneNumberError, setPhonenumberError] = useState('');
+  const [saveError, setSaveError] = useState('');
 
-  function handleSave() {
+  function showPhotoOptions() {
+    Alert.alert('Contact photo', 'Choose a photo source', [
+      {
+        text: 'Take photo',
+        onPress: () => {
+          // TODO: connect korris camera hook here
+          Alert.alert('Camera', 'Camera selection is not connced yet.');
+        },
+      },
+      {
+        text: 'Choose from library',
+        onPress: () => {
+          // TODO: need dat hook
+          Alert.alert(
+            'Photo library',
+            'Library selection is not connected yet.',
+          );
+        },
+      },
+      {
+        text: 'Cancel',
+        style: 'cancel',
+      },
+    ]);
+  }
+
+  async function handleSave() {
+    if (isSaving) return;
+    setSaveError('');
+
     const cleanName = name.trim();
     const cleanPhoneNumber = phoneNumber.trim();
 
@@ -39,15 +64,48 @@ export function ContactForm({
     // Stop if either required field is empty.
     if (cleanName === '' || cleanPhoneNumber === '') return;
 
-    onSave({
-      name: cleanName,
-      phoneNumber: cleanPhoneNumber,
-      photo,
-    });
+    setIsSaving(true);
+
+    try {
+      // wait for the parent to save successfully
+      await onSave({
+        name: cleanName,
+        phoneNumber: cleanPhoneNumber,
+        photo,
+      });
+    } catch {
+      // Keep the entered values so the user can try again.
+      setSaveError('Could not save the contact. Please try again.');
+    } finally {
+      setIsSaving(false);
+    }
   }
 
   return (
     <View style={styles.container}>
+      <Pressable
+        onPress={showPhotoOptions}
+        disabled={isSaving}
+        accessibilityRole="button"
+        accessibilityLabel="Choose contact photo"
+        style={styles.photoButton}
+      >
+        <View style={styles.avatar}>
+          {photo ? (
+            <Image
+              source={{ uri: photo }}
+              style={styles.photo}
+              resizeMode="cover"
+            />
+          ) : (
+            <Text style={styles.avatarPlaceholder}>📷</Text>
+          )}
+        </View>
+
+        <Text style={styles.photoLabel}>
+          {photo ? 'Change photo' : 'Add photo'}
+        </Text>
+      </Pressable>
       <Text style={styles.label}>Name</Text>
 
       <TextInput
@@ -63,6 +121,7 @@ export function ContactForm({
         placeholderTextColor="#777"
         accessibilityLabel="Contact name"
         style={styles.input}
+        editable={!isSaving}
       />
 
       {nameError !== '' && <Text style={styles.error}>{nameError}</Text>}
@@ -83,16 +142,27 @@ export function ContactForm({
         accessibilityLabel="Contact phone number"
         keyboardType="phone-pad"
         style={styles.input}
+        editable={!isSaving}
       />
 
       {phoneNumberError !== '' && (
         <Text style={styles.error}>{phoneNumberError}</Text>
       )}
+      {saveError !== '' && (
+        <Text accessibilityRole="alert" style={styles.error}>
+          {saveError}
+        </Text>
+      )}
 
       <View style={styles.buttons}>
-        <ActionButton label="Cancel" onPress={onCancel} />
+        <ActionButton label="Cancel" onPress={onCancel} disabled={isSaving} />
 
-        <ActionButton label="Save" variant="edit" onPress={handleSave} />
+        <ActionButton
+          label={isSaving ? 'Saving…' : 'Save'}
+          variant="edit"
+          onPress={handleSave}
+          disabled={isSaving}
+        />
       </View>
     </View>
   );
