@@ -4,13 +4,13 @@ import styles from './action-button.styles';
 // Variant must be one of these four strings
 type ActionButtonVariant = 'create' | 'edit' | 'delete' | 'default';
 
-interface ActionButtonProps {
+type ActionButtonProps = {
   onPress: () => void;
   compact?: boolean;
   variant?: ActionButtonVariant; // chooses the apperance / styling
   label?: string; // chooses the visible text
   disabled?: boolean;
-}
+};
 
 // This object provides a fallback label for every variant.
 // Record ensures each variant has a string value.
