@@ -1,5 +1,5 @@
-import { SearchBar } from '@/components/common/search-bar/search-bar';
-import { SectionHeader } from '@/components/common/section-header/section-header';
+import { SearchBar } from '@/common/search-bar/search-bar';
+import { SectionHeader } from '@/common/section-header/section-header';
 import { ContactListEmpty } from '@/components/contacts/contact-list-empty/contact-list-empty';
 import { ContactRow } from '@/components/contacts/contact-row/contact-row';
 import { useContactStore } from '@/stores/use-contactor-store';
