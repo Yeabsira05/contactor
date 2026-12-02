@@ -1,5 +1,10 @@
-import { ContactAvatar } from '@/components/contact-avatar';
+import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import { useContactStore } from '@/stores/use-contactor-store';
+import {
+  backgroundDark,
+  backgroundLight,
+  placeholderText,
+} from '@/styles/colors';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import {
   ScrollView,
@@ -80,14 +85,14 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     gap: 4,
-    backgroundColor: '#EFEFF0',
+    backgroundColor: backgroundLight,
   },
   cardDark: {
-    backgroundColor: '#1C1C1E',
+    backgroundColor: backgroundDark,
   },
   label: {
     fontSize: 13,
-    color: '#8E8E93',
+    color: placeholderText,
   },
   phone: {
     fontSize: 17,
@@ -98,7 +103,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   mutedText: {
-    color: '#8E8E93',
+    color: placeholderText,
     fontSize: 15,
   },
 });
