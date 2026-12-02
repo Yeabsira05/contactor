@@ -31,7 +31,7 @@ export async function fromCamera(): Promise<string | null> {
   });
 
   if (!result.canceled) {
-    // Success, return the image
+    // Success, return the image(uri is image location)
     return result.assets[0].uri;
   }
   return null;
