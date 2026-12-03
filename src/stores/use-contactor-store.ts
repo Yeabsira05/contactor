@@ -6,6 +6,7 @@ import {
   updateContactFile,
   deleteContactFile,
 } from '@/services/contact-storage';
+import { deleteContactPhoto } from '@/services/photo-storage';
 
 // Define the shape of the store's data
 type ContactStore = {
@@ -39,7 +40,7 @@ export const useContactStore = create<ContactStore>((set, get) => ({
   },
 
   updateContact: async (uuid, UpdatedContact) => {
-    // we find the first matching  entry with the requested UUID
+    // we find the first matching entry with the requested UUID
     const existingContact = get().contacts.find(
       (savedContact) => savedContact.uuid === uuid,
     );
@@ -62,6 +63,10 @@ export const useContactStore = create<ContactStore>((set, get) => ({
         savedContact.uuid === uuid ? updatedContact : savedContact,
       ),
     }));
+
+    if (existingContact.contact.photo !== updatedContact.contact.photo) {
+      deleteContactPhoto(existingContact.contact.photo);
+    }
   },
 
   deleteContact: async (uuid) => {
@@ -83,5 +88,6 @@ export const useContactStore = create<ContactStore>((set, get) => ({
         (savedContact) => savedContact.uuid !== uuid,
       ),
     }));
+    deleteContactPhoto(existingContact.contact.photo);
   },
 }));

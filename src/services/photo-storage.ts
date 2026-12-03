@@ -31,3 +31,23 @@ export async function saveContactPhoto(photoUri: string): Promise<string> {
 
   return savedFile.uri;
 }
+
+export function deleteContactPhoto(photoUri: string): void {
+  if (photoUri === '') return;
+
+  try {
+    const photoFile = new File(photoUri);
+
+    // only delete files inside our app's photofolder
+    if (photoFile.parentDirectory.uri !== photosDirectory.uri) {
+      return;
+    }
+
+    if (photoFile.exists) {
+      photoFile.delete();
+    }
+  } catch (error) {
+    // A cleanup failure must not make a completed save appear to fail
+    console.warn('Could not delte old contact photo', error);
+  }
+}
