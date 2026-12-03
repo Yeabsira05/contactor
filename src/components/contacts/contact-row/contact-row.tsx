@@ -23,20 +23,21 @@ export function ContactRow({ uuid, contact }: ContactRowProps) {
     // <Link> handles the navigation, asChild lets the Pressable below be the thing you tap
     <Link href={{ pathname: '/contact/[uuid]', params: { uuid } }} asChild>
       <Pressable
-        // the row turns slightly grey while your finger is on it
         style={({ pressed }) => [
-          styles.row,
           pressed && (isDark ? styles.pressedDark : styles.pressed),
         ]}
       >
-        <ContactAvatar name={contact.name} photo={contact.photo} />
-        <View style={styles.text}>
-          <Text
-            style={[styles.name, { color: isDark ? 'white' : 'black' }]}
-            numberOfLines={1}
-          >
-            {contact.name}
-          </Text>
+        <View style={styles.row}>
+          <ContactAvatar name={contact.name} photo={contact.photo} />
+
+          <View style={styles.text}>
+            <Text
+              style={[styles.name, { color: isDark ? 'white' : 'black' }]}
+              numberOfLines={1}
+            >
+              {contact.name}
+            </Text>
+          </View>
         </View>
       </Pressable>
     </Link>

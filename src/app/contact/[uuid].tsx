@@ -17,7 +17,9 @@ import {
   Text,
   useColorScheme,
   View,
+  Alert,
 } from 'react-native';
+import { callContact } from '@/services/phone';
 
 // the details of one contact: big photo, name and phone number
 // the file name [uuid].tsx means the part of the address after /contact/ is handed to us as "uuid"
@@ -59,6 +61,19 @@ export default function ContactDetailScreen() {
     setIsEditing(false);
   }
 
+  async function handleCall() {
+    try {
+      await callContact(contact.phoneNumber);
+    } catch (error) {
+      Alert.alert(
+        'Could not open phone app',
+        error instanceof Error
+          ? error.message
+          : 'Calling is not available on this device.',
+      );
+    }
+  }
+
   return (
     <>
       {/* a small, empty title, the name is shown big on the page itself */}
@@ -95,6 +110,7 @@ export default function ContactDetailScreen() {
             {contact.phoneNumber}
           </Text>
         </View>
+        <ActionButton label="📞" variant="create" onPress={handleCall} />
       </ScrollView>
 
       {/* the pop-up edit form, the same form used to create contacts,
