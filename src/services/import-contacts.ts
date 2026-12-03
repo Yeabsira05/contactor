@@ -1,7 +1,11 @@
 import type { Contact } from '@/types/contact';
 import { handlePermissionDenied } from '@/utils/handle-permission-denied';
 import { validateContact } from '@/utils/validate';
-import * as ContactImport from 'expo-contacts';
+import {
+  ContactField,
+  Contact as DeviceContact,
+  requestPermissionsAsync,
+} from 'expo-contacts';
 
 /**
  * Gets the user's contacts from OS.
@@ -12,7 +16,7 @@ export async function getImportContacts(): Promise<{
   contacts: Contact[];
   skipped: number;
 } | null> {
-  const permissionResult = await ContactImport.requestPermissionsAsync();
+  const permissionResult = await requestPermissionsAsync();
 
   if (!permissionResult.granted) {
     handlePermissionDenied('contacts', permissionResult.canAskAgain);
@@ -20,9 +24,9 @@ export async function getImportContacts(): Promise<{
   }
 
   // At this point we have contacts permission
-  const contactsData = await ContactImport.Contact.getAllDetails([
-    ContactImport.ContactField.FULL_NAME,
-    ContactImport.ContactField.PHONES,
+  const contactsData = await DeviceContact.getAllDetails([
+    ContactField.FULL_NAME,
+    ContactField.PHONES,
     // ContactImport.ContactField.IMAGE // TODO, include photos
   ]);
 

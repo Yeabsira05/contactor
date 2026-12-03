@@ -53,7 +53,6 @@ export default function ContactsScreen() {
                 variant="create"
                 onPress={() => setIsFormOpen(true)}
               />
-              {/*TODO: hook this up to actual import, remove label and use image instead*/}
               <ActionButton
                 variant="edit"
                 label="↓"

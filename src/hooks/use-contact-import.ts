@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Alert } from 'react-native';
 
 export function useContactImport() {
-  const addContact = useContactStore((state) => state.addContact);
+  const addContacts = useContactStore((state) => state.addContacts);
 
   const [isImporting, setIsImporting] = useState(false);
 
@@ -26,25 +26,22 @@ export function useContactImport() {
       // contacts that do not already exist
       const newContacts = filterNewContacts(contacts, importableContacts);
 
-      let failed = 0;
-      for (const c of newContacts) {
-        try {
-          await addContact(c);
-        } catch (error) {
-          console.error('contact save failed', error);
-          failed += 1;
-        }
+      let saveResults = { added: 0, failed: 0 };
+      if (newContacts.length !== 0) {
+        // To skip rerendering when no new contacts are added
+        saveResults = await addContacts(newContacts);
       }
 
-      const importedTotal = newContacts.length - failed;
       const skippedTotal =
         skipped + (importableContacts.length - newContacts.length);
 
       Alert.alert(
         'Import complete',
-        `Imported ${importedTotal} contact${importedTotal === 1 ? '' : 's'}.\n` +
+        `Imported ${saveResults.added} contact${saveResults.added === 1 ? '' : 's'}.\n` +
           `Skipped ${skippedTotal} (already imported or missing name/phone number).` +
-          (failed > 0 ? `\n${failed} could not be saved.` : ''),
+          (saveResults.failed > 0
+            ? `\n${saveResults.failed} could not be saved.`
+            : ''),
       );
     } catch (error) {
       console.error('Failed to get contacts from OS', error);
