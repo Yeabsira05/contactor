@@ -1,11 +1,16 @@
+import { ActionButton } from '@/common/action-button/action-button';
+import { BaseModal } from '@/common/base-modal/base-modal';
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
+import { ContactForm } from '@/components/contacts/contact-form/contact-form';
 import { useContactStore } from '@/stores/use-contactor-store';
 import {
   backgroundDark,
   backgroundLight,
   placeholderText,
 } from '@/styles/colors';
+import type { Contact } from '@/types/contact';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import {
   ScrollView,
   StyleSheet,
@@ -24,6 +29,11 @@ export default function ContactDetailScreen() {
   const saved = useContactStore((state) =>
     state.contacts.find((c) => c.uuid === uuid),
   );
+  // the store function that rewrites the contact's file (same uuid, new info)
+  const updateContact = useContactStore((state) => state.updateContact);
+
+  // is the edit form open? starts closed
+  const [isEditing, setIsEditing] = useState(false);
 
   const isDark = useColorScheme() === 'dark';
   const textColor = isDark ? 'white' : 'black';
@@ -42,10 +52,31 @@ export default function ContactDetailScreen() {
 
   const { contact } = saved;
 
+  // runs when "Save" is pressed in the form, with the new values
+  // if updateContact fails, it throws and we never reach setIsEditing, so the form stays open and shows the error (the form handles that part)
+  async function handleSave(updated: Contact) {
+    await updateContact(uuid, updated);
+    setIsEditing(false);
+  }
+
   return (
     <>
       {/* a small, empty title, the name is shown big on the page itself */}
       <Stack.Title>{''}</Stack.Title>
+
+      {/* puts an "Edit" button in the top-right corner of the header */}
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <ActionButton
+              label="Edit"
+              variant="edit"
+              compact
+              onPress={() => setIsEditing(true)}
+            />
+          ),
+        }}
+      />
 
       <ScrollView
         contentContainerStyle={styles.content}
@@ -65,6 +96,18 @@ export default function ContactDetailScreen() {
           </Text>
         </View>
       </ScrollView>
+
+      {/* the pop-up edit form, the same form used to create contacts,
+          but pre-filled with this contact's current info */}
+      <BaseModal visible={isEditing} onClose={() => setIsEditing(false)}>
+        {isEditing && (
+          <ContactForm
+            initialValues={contact}
+            onSave={handleSave}
+            onCancel={() => setIsEditing(false)}
+          />
+        )}
+      </BaseModal>
     </>
   );
 }
