@@ -1,22 +1,25 @@
+import { ActionButton } from '@/common/action-button/action-button';
+import { BaseModal } from '@/common/base-modal/base-modal';
 import { SearchBar } from '@/common/search-bar/search-bar';
 import { SectionHeader } from '@/common/section-header/section-header';
+import { ContactForm } from '@/components/contacts/contact-form/contact-form';
 import { ContactListEmpty } from '@/components/contacts/contact-list-empty/contact-list-empty';
 import { ContactRow } from '@/components/contacts/contact-row/contact-row';
+import { useContactImport } from '@/hooks/use-contact-import';
 import { useContactStore } from '@/stores/use-contactor-store';
 import { placeholderText } from '@/styles/colors';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { SectionList, StyleSheet, Text } from 'react-native';
-import { ActionButton } from '@/common/action-button/action-button';
-import { BaseModal } from '@/common/base-modal/base-modal';
-import { ContactForm } from '@/components/contacts/contact-form/contact-form';
+import { SectionList, StyleSheet, Text, View } from 'react-native';
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
   const contacts = useContactStore((state) => state.contacts);
   const loadContacts = useContactStore((state) => state.loadContacts);
   const addContact = useContactStore((state) => state.addContact);
+
+  const { importContacts, isImporting } = useContactImport();
 
   // the local state: things only this screen cares about
   const [search, setSearch] = useState('');
@@ -44,11 +47,22 @@ export default function ContactsScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <ActionButton
-              label="+"
-              variant="create"
-              onPress={() => setIsFormOpen(true)}
-            />
+            <View style={{ flexDirection: 'row' }}>
+              <ActionButton
+                label="+"
+                variant="create"
+                onPress={() => setIsFormOpen(true)}
+              />
+              {/*TODO: hook this up to actual import, remove label and use image instead*/}
+              <ActionButton
+                variant="edit"
+                label="↓"
+                disabled={isImporting}
+                onPress={() => {
+                  importContacts();
+                }}
+              />
+            </View>
           ),
         }}
       />
