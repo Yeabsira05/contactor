@@ -1,7 +1,7 @@
-import { Directory, Paths, File } from 'expo-file-system';
+import { saveContactPhoto } from '@/services/photo-storage';
 import type { Contact, SavedContact } from '@/types/contact';
 import * as Crypto from 'expo-crypto';
-import { saveContactPhoto } from '@/services/photo-storage';
+import { Directory, File, Paths } from 'expo-file-system';
 
 // Reference a "contacts" folder inside the app's existing documents directory.
 const contactsDirectory = new Directory(Paths.document, 'contacts');
@@ -143,6 +143,11 @@ export async function loadContacts(): Promise<SavedContact[]> {
     if (!('photo' in data) || typeof data.photo !== 'string') {
       throw new Error(`Invalid contact photo: ${item.name}`);
     }
+    let externalId: string | undefined;
+
+    if ('externalId' in data && typeof data.externalId === 'string') {
+      externalId = data.externalId;
+    }
 
     contacts.push({
       uuid: match[1],
@@ -151,6 +156,7 @@ export async function loadContacts(): Promise<SavedContact[]> {
         name: data.name,
         phoneNumber: data.phoneNumber,
         photo: data.photo,
+        externalId,
       },
     });
   }
