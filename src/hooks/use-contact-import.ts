@@ -56,5 +56,5 @@ export function useContactImport() {
       setIsImporting(false);
     }
   };
-  return { importContactsFrom: importContacts, isImporting };
+  return { importContacts, isImporting };
 }
