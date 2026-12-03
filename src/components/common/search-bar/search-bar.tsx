@@ -2,11 +2,11 @@ import { placeholderText } from '@/styles/colors';
 import { TextInput, useColorScheme } from 'react-native';
 import styles from './search-bar.styles';
 
-interface SearchBarProps {
+type SearchBarProps = {
   placeholder?: string;
   value: string;
   onChangeText: (newValue: string) => void;
-}
+};
 
 export function SearchBar({
   placeholder = 'Search',
