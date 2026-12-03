@@ -123,6 +123,14 @@ export function ContactForm({
           {photo ? 'Change photo' : 'Add photo'}
         </Text>
       </Pressable>
+      {photo !== '' && (
+        <ActionButton
+          label="Remove photo"
+          variant="delete"
+          disabled={isSaving}
+          onPress={() => setPhoto('')}
+        />
+      )}
       <Text style={styles.label}>Name</Text>
 
       <TextInput
