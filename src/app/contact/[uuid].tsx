@@ -3,11 +3,6 @@ import { BaseModal } from '@/common/base-modal/base-modal';
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import { ContactForm } from '@/components/contacts/contact-form/contact-form';
 import { useContactStore } from '@/stores/use-contactor-store';
-import {
-  backgroundDark,
-  backgroundLight,
-  placeholderText,
-} from '@/styles/colors';
 import type { Contact } from '@/types/contact';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -20,6 +15,8 @@ import {
   Alert,
 } from 'react-native';
 import { callContact } from '@/services/phone';
+import { InfoCard } from '@/common/info-card/info-card';
+import { placeholderText } from '@/styles/colors';
 
 // the details of one contact: big photo, name and phone number
 // the file name [uuid].tsx means the part of the address after /contact/ is handed to us as "uuid"
@@ -102,14 +99,7 @@ export default function ContactDetailScreen() {
         <ContactAvatar name={contact.name} photo={contact.photo} size={120} />
 
         <Text style={[styles.name, { color: textColor }]}>{contact.name}</Text>
-
-        {/* a grey card holding the phone number, like the iOS Contacts app */}
-        <View style={[styles.card, isDark && styles.cardDark]}>
-          <Text style={styles.label}>phone</Text>
-          <Text style={[styles.phone, { color: textColor }]} selectable>
-            {contact.phoneNumber}
-          </Text>
-        </View>
+        <InfoCard label="phone" value={contact.phoneNumber} />
         <ActionButton label="📞" variant="create" onPress={handleCall} />
       </ScrollView>
 
@@ -139,23 +129,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
   },
-  card: {
-    alignSelf: 'stretch', // full width, unlike the centred items above
-    padding: 16,
-    borderRadius: 12,
-    gap: 4,
-    backgroundColor: backgroundLight,
-  },
-  cardDark: {
-    backgroundColor: backgroundDark,
-  },
-  label: {
-    fontSize: 13,
-    color: placeholderText,
-  },
-  phone: {
-    fontSize: 17,
-  },
+
   notFound: {
     flex: 1,
     alignItems: 'center',
