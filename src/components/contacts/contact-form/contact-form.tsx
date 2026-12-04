@@ -1,9 +1,10 @@
 import { ActionButton } from '@/common/action-button/action-button';
+import { FormField } from '@/common/form-field/form-field';
 import { fromCamera, fromLibrary } from '@/services/image-picker';
 import type { Contact } from '@/types/contact';
 import { validateContact } from '@/utils/validate';
 import { useState } from 'react';
-import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Alert, Image, Pressable, Text, View } from 'react-native';
 import styles from './contact-form.styles';
 
 type ContactFormProps = {
@@ -131,10 +132,9 @@ export function ContactForm({
           onPress={() => setPhoto('')}
         />
       )}
-      <Text style={styles.label}>Name</Text>
-
-      <TextInput
+      <FormField
         value={name}
+        label="Name"
         onChangeText={(text) => {
           setName(text);
 
@@ -142,19 +142,14 @@ export function ContactForm({
             setNameError('');
           }
         }}
-        placeholder="Enter a contact name"
-        placeholderTextColor="#777"
+        placeholderText="Enter a contact name"
         accessibilityLabel="Contact name"
-        style={styles.input}
         editable={!isSaving}
+        errorText={nameError}
       />
-
-      {nameError !== '' && <Text style={styles.error}>{nameError}</Text>}
-
-      <Text style={styles.label}>Phone number</Text>
-
-      <TextInput
+      <FormField
         value={phoneNumber}
+        label="Phone number"
         onChangeText={(text) => {
           setPhoneNumber(text);
 
@@ -162,17 +157,12 @@ export function ContactForm({
             setPhoneNumberError('');
           }
         }}
-        placeholder="Enter a phone number"
-        placeholderTextColor="#777"
+        placeholderText="Enter a phone number"
         accessibilityLabel="Contact phone number"
-        keyboardType="phone-pad"
-        style={styles.input}
         editable={!isSaving}
+        errorText={phoneNumberError}
+        keyboardType="phone-pad"
       />
-
-      {phoneNumberError !== '' && (
-        <Text style={styles.error}>{phoneNumberError}</Text>
-      )}
       {saveError !== '' && (
         <Text accessibilityRole="alert" style={styles.error}>
           {saveError}
