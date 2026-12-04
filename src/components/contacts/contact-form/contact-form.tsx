@@ -1,11 +1,11 @@
 import { ActionButton } from '@/common/action-button/action-button';
 import { FormField } from '@/common/form-field/form-field';
-import { fromCamera, fromLibrary } from '@/services/image-picker';
 import type { Contact } from '@/types/contact';
 import { validateContact } from '@/utils/validate';
 import { useState } from 'react';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 import styles from './contact-form.styles';
+import { PhotoPicker } from '@/components/contacts/photo-picker/photo-picker';
 
 type ContactFormProps = {
   initialValues?: Contact;
@@ -25,41 +25,6 @@ export function ContactForm({
   const [nameError, setNameError] = useState('');
   const [phoneNumberError, setPhoneNumberError] = useState('');
   const [saveError, setSaveError] = useState('');
-
-  async function selectPhoto(source: 'camera' | 'library') {
-    try {
-      const uri =
-        source === 'camera' ? await fromCamera() : await fromLibrary();
-
-      // Keep the exisitng photo if the user cancels or denies permisson.
-      if (uri !== null) {
-        setPhoto(uri);
-      }
-    } catch {
-      Alert.alert('Could not select photo', 'Please try again.');
-    }
-  }
-
-  function showPhotoOptions() {
-    Alert.alert('Contact photo', 'Choose a photo source', [
-      {
-        text: 'Take photo',
-        onPress: () => {
-          void selectPhoto('camera');
-        },
-      },
-      {
-        text: 'Choose from library',
-        onPress: () => {
-          void selectPhoto('library');
-        },
-      },
-      {
-        text: 'Cancel',
-        style: 'cancel',
-      },
-    ]);
-  }
 
   async function handleSave() {
     if (isSaving) return;
@@ -101,37 +66,7 @@ export function ContactForm({
 
   return (
     <View style={styles.container}>
-      <Pressable
-        onPress={showPhotoOptions}
-        disabled={isSaving}
-        accessibilityRole="button"
-        accessibilityLabel="Choose contact photo"
-        style={styles.photoButton}
-      >
-        <View style={styles.avatar}>
-          {photo ? (
-            <Image
-              source={{ uri: photo }}
-              style={styles.photo}
-              resizeMode="cover"
-            />
-          ) : (
-            <Text style={styles.avatarPlaceholder}>📷</Text>
-          )}
-        </View>
-
-        <Text style={styles.photoLabel}>
-          {photo ? 'Change photo' : 'Add photo'}
-        </Text>
-      </Pressable>
-      {photo !== '' && (
-        <ActionButton
-          label="Remove photo"
-          variant="delete"
-          disabled={isSaving}
-          onPress={() => setPhoto('')}
-        />
-      )}
+      <PhotoPicker photo={photo} onChangePhoto={setPhoto} disabled={isSaving} />
       <FormField
         value={name}
         label="Name"
@@ -147,6 +82,7 @@ export function ContactForm({
         editable={!isSaving}
         errorText={nameError}
       />
+
       <FormField
         value={phoneNumber}
         label="Phone number"
