@@ -7,11 +7,11 @@ import { ContactListEmpty } from '@/components/contacts/contact-list-empty/conta
 import { ContactRow } from '@/components/contacts/contact-row/contact-row';
 import { useContactImport } from '@/hooks/use-contact-import';
 import { useContactStore } from '@/stores/use-contactor-store';
-import { placeholderText } from '@/styles/colors';
 import { groupByLetter, searchByName } from '@/utils/contacts';
 import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { SectionList, StyleSheet, Text, View } from 'react-native';
+import { SectionList, Text, View } from 'react-native';
+import styles from './contacts-view.styles';
 
 export default function ContactsScreen() {
   // we read from the shared store. The screen re-renders whenever these change
@@ -116,14 +116,3 @@ export default function ContactsScreen() {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  mutedText: {
-    color: placeholderText,
-    fontSize: 15,
-  },
-  footer: {
-    textAlign: 'center',
-    paddingVertical: 24,
-  },
-});

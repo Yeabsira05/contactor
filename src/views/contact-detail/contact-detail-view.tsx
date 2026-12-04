@@ -9,14 +9,8 @@ import { useContactStore } from '@/stores/use-contactor-store';
 import type { Contact } from '@/types/contact';
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
-import {
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+import { Alert, ScrollView, Text, useColorScheme, View } from 'react-native';
+import styles from './contact-detail-view.styles';
 
 type ContactDetailViewProps = {
   uuid: string;
@@ -151,32 +145,3 @@ export function ContactDetailView({ uuid }: ContactDetailViewProps) {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    alignItems: 'center', // centre everything horizontally
-    padding: 24,
-    gap: 16,
-  },
-  name: {
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  notFound: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  fullWidth: {
-    alignSelf: 'stretch', // full width, like the phone card
-  },
-  actions: {
-    flexDirection: 'row', // edit and delete side by side
-    alignSelf: 'stretch',
-    gap: 12,
-  },
-  actionButton: {
-    flex: 1, // both buttons share the row equally
-  },
-});
