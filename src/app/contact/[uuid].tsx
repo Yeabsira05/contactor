@@ -11,7 +11,7 @@ import {
   placeholderText,
 } from '@/styles/colors';
 import type { Contact } from '@/types/contact';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
   Alert,
@@ -34,6 +34,8 @@ export default function ContactDetailScreen() {
   );
   // the store function that rewrites the contact's file (same uuid, new info)
   const updateContact = useContactStore((state) => state.updateContact);
+
+  const deleteContact = useContactStore((state) => state.deleteContact);
 
   // is the edit form open? starts closed
   const [isEditing, setIsEditing] = useState(false);
@@ -61,6 +63,24 @@ export default function ContactDetailScreen() {
   async function handleSave(updated: Contact) {
     await updateContact(uuid, updated);
     setIsEditing(false);
+  }
+
+  function handleDelete() {
+    Alert.alert(
+      'Delete Contact',
+      `Are you sure you want to delete ${contact.name}?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            router.back();
+            deleteContact(uuid);
+          },
+        },
+      ],
+    );
   }
 
   async function handleCall() {
@@ -113,6 +133,15 @@ export default function ContactDetailScreen() {
           </Text>
         </View>
         <ActionButton label="📞" variant="create" onPress={handleCall} />
+
+        {/* red delete button at the bottom, asks for confirmation first */}
+        <View style={styles.deleteArea}>
+          <ActionButton
+            label="Delete contact"
+            variant="delete"
+            onPress={handleDelete}
+          />
+        </View>
       </ScrollView>
 
       {/* the pop-up edit form, the same form used to create contacts,
@@ -162,5 +191,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  deleteArea: {
+    alignSelf: 'stretch', // full width, like the phone card
+    marginTop: 16,
   },
 });
