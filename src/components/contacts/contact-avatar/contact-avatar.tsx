@@ -1,6 +1,7 @@
 import { getColor, getInitials } from '@/utils/avatar';
 import { Image } from 'expo-image';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import styles from './contact-avatar.styles';
 
 type ContactAvatarProps = {
   name: string;
@@ -28,14 +29,3 @@ export function ContactAvatar({ name, photo, size = 44 }: ContactAvatarProps) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  fallback: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  initials: {
-    color: 'white',
-    fontWeight: '600',
-  },
-});
