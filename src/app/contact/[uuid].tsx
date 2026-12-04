@@ -1,7 +1,9 @@
 import { ActionButton } from '@/common/action-button/action-button';
 import { BaseModal } from '@/common/base-modal/base-modal';
+import { EmptyMessage } from '@/common/empty-message/empty-message';
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import { ContactForm } from '@/components/contacts/contact-form/contact-form';
+import { callContact } from '@/services/phone';
 import { useContactStore } from '@/stores/use-contactor-store';
 import {
   backgroundDark,
@@ -45,10 +47,11 @@ export default function ContactDetailScreen() {
   if (!saved) {
     return (
       <>
-        <Stack.Title>Not found</Stack.Title>
-        <View style={styles.notFound}>
-          <Text style={styles.mutedText}>{`This contact doesn't exist.`}</Text>
-        </View>
+        <Stack.Title>Contact not found</Stack.Title>
+        <EmptyMessage
+          message="This contact does not exist"
+          viewStyle={styles.notFound}
+        />
       </>
     );
   }
@@ -78,6 +81,19 @@ export default function ContactDetailScreen() {
         },
       ],
     );
+  }
+
+  async function handleCall() {
+    try {
+      await callContact(contact.phoneNumber);
+    } catch (error) {
+      Alert.alert(
+        'Could not open phone app',
+        error instanceof Error
+          ? error.message
+          : 'Calling is not available on this device.',
+      );
+    }
   }
 
   return (
@@ -116,9 +132,15 @@ export default function ContactDetailScreen() {
             {contact.phoneNumber}
           </Text>
         </View>
-        <View style={styles.deleteArea}>
-          <ActionButton label="Delete contact" variant="delete" onPress={handleDelete}></ActionButton>
+        <ActionButton label="📞" variant="create" onPress={handleCall} />
 
+        {/* red delete button at the bottom, asks for confirmation first */}
+        <View style={styles.deleteArea}>
+          <ActionButton
+            label="Delete contact"
+            variant="delete"
+            onPress={handleDelete}
+          />
         </View>
       </ScrollView>
 
@@ -170,12 +192,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mutedText: {
-    color: placeholderText,
-    fontSize: 15,
-  },
   deleteArea: {
-    alignSelf: 'stretch',
+    alignSelf: 'stretch', // full width, like the phone card
     marginTop: 16,
   },
 });

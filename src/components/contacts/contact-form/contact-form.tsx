@@ -1,9 +1,10 @@
 import { ActionButton } from '@/common/action-button/action-button';
-import { fromCamera, fromLibrary } from '@/services/image-picker';
+import { FormField } from '@/common/form-field/form-field';
+import { PhotoPicker } from '@/components/contacts/photo-picker/photo-picker';
 import type { Contact } from '@/types/contact';
 import { validateContact } from '@/utils/validate';
 import { useState } from 'react';
-import { Alert, Image, Pressable, Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 import styles from './contact-form.styles';
 
 type ContactFormProps = {
@@ -24,41 +25,6 @@ export function ContactForm({
   const [nameError, setNameError] = useState('');
   const [phoneNumberError, setPhoneNumberError] = useState('');
   const [saveError, setSaveError] = useState('');
-
-  async function selectPhoto(source: 'camera' | 'library') {
-    try {
-      const uri =
-        source === 'camera' ? await fromCamera() : await fromLibrary();
-
-      // Keep the exisitng photo if the user cancels or denies permisson.
-      if (uri !== null) {
-        setPhoto(uri);
-      }
-    } catch {
-      Alert.alert('Could not select photo', 'Please try again.');
-    }
-  }
-
-  function showPhotoOptions() {
-    Alert.alert('Contact photo', 'Choose a photo source', [
-      {
-        text: 'Take photo',
-        onPress: () => {
-          void selectPhoto('camera');
-        },
-      },
-      {
-        text: 'Choose from library',
-        onPress: () => {
-          void selectPhoto('library');
-        },
-      },
-      {
-        text: 'Cancel',
-        style: 'cancel',
-      },
-    ]);
-  }
 
   async function handleSave() {
     if (isSaving) return;
@@ -100,33 +66,10 @@ export function ContactForm({
 
   return (
     <View style={styles.container}>
-      <Pressable
-        onPress={showPhotoOptions}
-        disabled={isSaving}
-        accessibilityRole="button"
-        accessibilityLabel="Choose contact photo"
-        style={styles.photoButton}
-      >
-        <View style={styles.avatar}>
-          {photo ? (
-            <Image
-              source={{ uri: photo }}
-              style={styles.photo}
-              resizeMode="cover"
-            />
-          ) : (
-            <Text style={styles.avatarPlaceholder}>📷</Text>
-          )}
-        </View>
-
-        <Text style={styles.photoLabel}>
-          {photo ? 'Change photo' : 'Add photo'}
-        </Text>
-      </Pressable>
-      <Text style={styles.label}>Name</Text>
-
-      <TextInput
+      <PhotoPicker photo={photo} onChangePhoto={setPhoto} disabled={isSaving} />
+      <FormField
         value={name}
+        label="Name"
         onChangeText={(text) => {
           setName(text);
 
@@ -134,19 +77,15 @@ export function ContactForm({
             setNameError('');
           }
         }}
-        placeholder="Enter a contact name"
-        placeholderTextColor="#777"
+        placeholderText="Enter a contact name"
         accessibilityLabel="Contact name"
-        style={styles.input}
         editable={!isSaving}
+        errorText={nameError}
       />
 
-      {nameError !== '' && <Text style={styles.error}>{nameError}</Text>}
-
-      <Text style={styles.label}>Phone number</Text>
-
-      <TextInput
+      <FormField
         value={phoneNumber}
+        label="Phone number"
         onChangeText={(text) => {
           setPhoneNumber(text);
 
@@ -154,17 +93,12 @@ export function ContactForm({
             setPhoneNumberError('');
           }
         }}
-        placeholder="Enter a phone number"
-        placeholderTextColor="#777"
+        placeholderText="Enter a phone number"
         accessibilityLabel="Contact phone number"
-        keyboardType="phone-pad"
-        style={styles.input}
         editable={!isSaving}
+        errorText={phoneNumberError}
+        keyboardType="phone-pad"
       />
-
-      {phoneNumberError !== '' && (
-        <Text style={styles.error}>{phoneNumberError}</Text>
-      )}
       {saveError !== '' && (
         <Text accessibilityRole="alert" style={styles.error}>
           {saveError}

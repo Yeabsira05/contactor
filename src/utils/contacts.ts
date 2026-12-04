@@ -1,4 +1,4 @@
-import type { SavedContact } from '@/types/contact';
+import type { Contact, SavedContact } from '@/types/contact';
 
 // we sort contacts A–Z and group them under their first letter:
 // [{ title: "A", data: [Ada] }, { title: "C", data: [Carl] }, ...]
@@ -28,4 +28,16 @@ export function searchByName(contacts: SavedContact[], query: string) {
   return contacts.filter(({ contact }) =>
     contact.name.toLowerCase().includes(query),
   );
+}
+
+// Returns only the incoming contacts that haven't been imported before,
+// matched on the OS contact id (externalId).
+export function filterNewContacts(
+  existing: SavedContact[],
+  incoming: Contact[],
+): Contact[] {
+  const importedIds = new Set(
+    existing.map((saved) => saved.contact.externalId),
+  );
+  return incoming.filter((contact) => !importedIds.has(contact.externalId));
 }

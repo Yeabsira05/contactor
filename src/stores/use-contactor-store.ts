@@ -1,12 +1,12 @@
-import { create } from 'zustand';
-import type { Contact, SavedContact } from '@/types/contact';
 import {
-  saveContact,
-  loadContacts,
-  updateContactFile,
   deleteContactFile,
+  loadContacts,
+  saveContact,
+  updateContactFile,
 } from '@/services/contact-storage';
 import { deleteContactPhoto } from '@/services/photo-storage';
+import type { Contact, SavedContact } from '@/types/contact';
+import { create } from 'zustand';
 
 // Define the shape of the store's data
 type ContactStore = {
@@ -14,6 +14,9 @@ type ContactStore = {
 
   loadContacts: () => Promise<void>;
   addContact: (contact: Contact) => Promise<void>;
+  addContacts: (
+    contacts: Contact[],
+  ) => Promise<{ added: number; failed: number }>;
   updateContact: (uuid: string, updatedContact: Contact) => Promise<void>;
   deleteContact: (uuid: string) => Promise<void>;
 };
@@ -39,6 +42,24 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     }));
   },
 
+  addContacts: async (contacts) => {
+    const savedContacts: SavedContact[] = [];
+    let failed = 0;
+    for (const contact of contacts) {
+      try {
+        const savedContact = await saveContact(contact);
+        savedContacts.push(savedContact);
+      } catch (error) {
+        console.error('Contact import save failed', error);
+        failed += 1;
+      }
+    }
+    set((state) => ({
+      contacts: [...state.contacts, ...savedContacts],
+    }));
+    return { added: savedContacts.length, failed };
+  },
+
   updateContact: async (uuid, UpdatedContact) => {
     // we find the first matching entry with the requested UUID
     const existingContact = get().contacts.find(
@@ -53,7 +74,7 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     const updatedContact = await updateContactFile(
       existingContact.fileName,
       existingContact.uuid,
-      UpdatedContact,
+      { ...UpdatedContact, externalId: existingContact.contact.externalId },
     );
 
     set((state) => ({
