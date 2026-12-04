@@ -9,9 +9,10 @@ import {
   placeholderText,
 } from '@/styles/colors';
 import type { Contact } from '@/types/contact';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
@@ -31,6 +32,8 @@ export default function ContactDetailScreen() {
   );
   // the store function that rewrites the contact's file (same uuid, new info)
   const updateContact = useContactStore((state) => state.updateContact);
+
+  const deleteContact = useContactStore((state) => state.deleteContact);
 
   // is the edit form open? starts closed
   const [isEditing, setIsEditing] = useState(false);
@@ -57,6 +60,24 @@ export default function ContactDetailScreen() {
   async function handleSave(updated: Contact) {
     await updateContact(uuid, updated);
     setIsEditing(false);
+  }
+
+  function handleDelete() {
+    Alert.alert(
+      'Delete Contact',
+      `Are you sure you want to delete ${contact.name}?`,
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            router.back();
+            deleteContact(uuid);
+          },
+        },
+      ],
+    );
   }
 
   return (
@@ -94,6 +115,10 @@ export default function ContactDetailScreen() {
           <Text style={[styles.phone, { color: textColor }]} selectable>
             {contact.phoneNumber}
           </Text>
+        </View>
+        <View style={styles.deleteArea}>
+          <ActionButton label="Delete contact" variant="delete" onPress={handleDelete}></ActionButton>
+
         </View>
       </ScrollView>
 
@@ -148,5 +173,9 @@ const styles = StyleSheet.create({
   mutedText: {
     color: placeholderText,
     fontSize: 15,
+  },
+  deleteArea: {
+    alignSelf: 'stretch',
+    marginTop: 16,
   },
 });
