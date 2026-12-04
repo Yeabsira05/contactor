@@ -8,9 +8,10 @@ export default StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: placeholderText,
-    backgroundColor: '#F2F2F7',
+    backgroundColor: '#e6e6ec',
   },
   headerDark: {
     backgroundColor: '#1C1C1E',
   },
 });
+// e6e6ec

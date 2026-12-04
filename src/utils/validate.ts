@@ -1,13 +1,9 @@
 import type { Contact } from '@/types/contact';
+import { isValidPhoneNumber } from '@/utils/phone-number';
 
 type ContactErrors = {
   name?: { message: string };
   phoneNumber?: { message: string };
-};
-
-const hasInvalidChars = (input: string): boolean => {
-  const invalidRegex = /[^0-9+#* -]/; // allowed: digits + # * space and dash (dash last so it is literal)
-  return invalidRegex.test(input);
 };
 
 export function validateContact(contact: Contact): ContactErrors {
@@ -23,10 +19,10 @@ export function validateContact(contact: Contact): ContactErrors {
     errors.phoneNumber = {
       message: 'Phone number must not be empty',
     };
-  } else if (hasInvalidChars(contact.phoneNumber)) {
+  } else if (!isValidPhoneNumber(contact.phoneNumber)) {
     errors.phoneNumber = {
       message:
-        'Invalid characters. Phone number can only contain digits + # * space and dash',
+        'Phone number can only contain digits, spaces, dashes, brackets, * and #, with an optional + at the start',
     };
   }
   return errors;

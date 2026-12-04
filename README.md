@@ -1,56 +1,109 @@
-# Welcome to your Expo app 👋
+# Contactor 📇
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> The native Contacts app has been wiped clean and nobody can find the source code.
+> Contactor is the replacement, at least for the time being.
 
-## Get started
+A contacts app for Android and iOS, built with **Expo (SDK 58)**, **Expo Router** and **Zustand**. Contacts are stored as JSON files on the device, so they survive a restart.
 
-1. Install dependencies
+## Group 10
 
-   ```bash
-   npm install
-   ```
+| Name                     | GitHub                                         |
+| ------------------------ | ---------------------------------------------- |
+| Kormákur Örn Magnússon   | [@CoreMaker94](https://github.com/CoreMaker94) |
+| Yeabsira Tesfaye         | [@Yeabsira05](https://github.com/Yeabsira05)   |
+| Sara Elísabet Jónsdóttir | [@SaraBeta](https://github.com/SaraBeta)       |
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Running the app
 
 ```bash
-npm run reset-project
+npm ci            # install the exact versions from package-lock.json
+npx expo start    # start the dev server
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Scan the QR code with **Expo Go** (Android: from inside Expo Go, iOS: with the Camera app). The phone and computer need to be on the same network. If they can't reach each other, use `npx expo start --tunnel`.
 
-### Other setup steps
+> The web version is not supported: `expo-file-system` only works on Android and iOS.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Checks used during development:
 
-## Learn more
+```bash
+npx expo lint      # ESLint, no errors
+npx tsc --noEmit   # TypeScript type check
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Testing environment
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+The app was developed and tested with:
 
-## Join the community
+- **Device:** Samsung Galaxy A71, Android Version 13
+- **Expo Go** 58.0.5 (SDK 58)
+- Node 24, npm 12, on Windows
 
-Join our community of developers creating universal apps.
+## Features
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Contacts
+
+- List of all contacts with name and photo (or coloured initials when there is no photo)
+- Grouped by first letter in a `SectionList`, sorted alphabetically
+- Live search as you type: case-insensitive substring match, so "ann" finds "Jóhanna"
+- Messages for "no contacts yet", "no results" and loading errors
+
+### Create and edit
+
+- One shared form (`ContactForm`) in a modal, used for both creating and editing
+- Validation through one central function (`validateContact`): name and phone number are required, and errors are shown under each field
+- Each contact is saved as `<name>-<uuid>.json` with `name`, `phoneNumber` and `photo`
+- Editing keeps the uuid. If the name changes, the file is renamed and the old one removed
+
+### Photos
+
+- Take a photo with the camera or choose one from the library (`expo-image-picker`), square crop
+- The photo is copied into the app's document directory, so it is kept after a restart
+- Camera and library permissions are requested when needed. A denied permission shows a message, and if the system won't ask again, a shortcut to the app's settings
+
+### Contact details
+
+- Photo, name and phone number
+- **Call**, **Edit** and **Delete** (with confirmation). Deleting removes both the contact file and its photo
+
+### Extras
+
+- **Import contacts from the phone** (`expo-contacts`): the ↓ button in the header. Contacts without a valid name or phone number are skipped, and importing again doesn't create duplicates
+- **Call a contact** from the details screen
+
+## Project structure
+
+```
+src/
+├── app/          Routes (Expo Router). _layout sets up navigation and theme, the screen files only render a view
+├── views/        Screens: state, data and event handling
+├── components/
+│   ├── common/   Reusable UI (ActionButton, BaseModal, FormField, InfoCard, ...)
+│   └── contacts/ Contact-specific UI (ContactRow, ContactForm, PhotoPicker, ...)
+├── hooks/        Custom hooks (contact import)
+├── services/     Files, photos, image picker, OS contacts, calling
+├── stores/       Zustand store: the shared contact list
+├── styles/       Shared colours
+├── types/        The Contact type
+└── utils/        Pure helpers: validation, phone numbers, grouping, avatars
+```
+
+Every component lives in its own folder with its own `*.styles.ts`. Components get their data through props. Only views and hooks read from the store.
+
+## Component graphs
+
+### Contacts view
+
+![Contacts view component graph](docs/component-diagrams/contact-view.png)
+
+### Contact details view
+
+![Contact details view component graph](docs/component-diagrams/contact-details-view.png)
+
+## Notes
+
+- **Photo library permission on Android 13+:** the system photo picker doesn't need a permission, so on newer Android the library permission is granted without a prompt and the "denied" path can't be triggered there. The camera permission works as normal.
+- **Imported contacts don't include photos**, only name and phone number.
+- **Extra field in the JSON files:** imported contacts also store an optional `externalId` (the phone's own contact id). It's how re-imports avoid duplicates. Contacts created in the app don't have it.
+- **Phone numbers** are stored as typed. Spaces, dashes and brackets are allowed for readability and removed when calling. A `+` is only allowed at the start, and `*` and `#` are allowed for service codes.
+- **Dark mode** follows the phone's system setting for the screens, lists and header. The create/edit modal and its input fields always use a light style.

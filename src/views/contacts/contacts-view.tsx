@@ -97,7 +97,7 @@ export default function ContactsScreen() {
         contentInsetAdjustmentBehavior="automatic"
         // lets you tap a row straight away while the keyboard is open
         keyboardShouldPersistTaps="handled"
-        // hide the keyboard when you start scrolling, sick stuff
+        // hide the keyboard when you start scrolling
         keyboardDismissMode="on-drag"
         stickySectionHeadersEnabled
       />

@@ -1,13 +1,8 @@
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import type { Contact } from '@/types/contact';
 import { Link } from 'expo-router';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+import { Pressable, Text, useColorScheme, View } from 'react-native';
+import styles from './contact-row.styles';
 
 type ContactRowProps = {
   uuid: string; // which contact to open when the row is tapped
@@ -43,26 +38,3 @@ export function ContactRow({ uuid, contact }: ContactRowProps) {
     </Link>
   );
 }
-
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row', // place children side by side
-    alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  pressed: {
-    backgroundColor: '#E5E5EA',
-  },
-  pressedDark: {
-    backgroundColor: '#2C2C2E',
-  },
-  text: {
-    flex: 1, // take up the remaining width
-  },
-  name: {
-    fontSize: 17,
-    fontWeight: '500',
-  },
-});
