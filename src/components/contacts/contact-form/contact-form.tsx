@@ -1,11 +1,11 @@
 import { ActionButton } from '@/common/action-button/action-button';
 import { FormField } from '@/common/form-field/form-field';
+import { PhotoPicker } from '@/components/contacts/photo-picker/photo-picker';
 import type { Contact } from '@/types/contact';
 import { validateContact } from '@/utils/validate';
 import { useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 import styles from './contact-form.styles';
-import { PhotoPicker } from '@/components/contacts/photo-picker/photo-picker';
 
 type ContactFormProps = {
   initialValues?: Contact;
