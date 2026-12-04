@@ -1,5 +1,7 @@
 # Contactor 📇
 
+Repository: https://github.com/Yeabsira05/contactor
+
 > The native Contacts app has been wiped clean and nobody can find the source code.
 > Contactor is the replacement, at least for the time being.
 
