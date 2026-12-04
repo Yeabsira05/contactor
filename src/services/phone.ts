@@ -1,4 +1,4 @@
-import { Linking, Alert, Platform } from 'react-native';
+import { Linking } from 'react-native';
 
 export async function callContact(phoneNumber: string): Promise<void> {
   // Remove formatting: "+354 765-4321" becomes "+3547654321."

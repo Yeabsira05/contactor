@@ -74,7 +74,7 @@ export const useContactStore = create<ContactStore>((set, get) => ({
     const updatedContact = await updateContactFile(
       existingContact.fileName,
       existingContact.uuid,
-      UpdatedContact,
+      { ...UpdatedContact, externalId: existingContact.contact.externalId },
     );
 
     set((state) => ({
