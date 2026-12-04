@@ -1,18 +1,20 @@
 import { ActionButton } from '@/common/action-button/action-button';
 import { BaseModal } from '@/common/base-modal/base-modal';
+import { EmptyMessage } from '@/common/empty-message/empty-message';
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import { ContactForm } from '@/components/contacts/contact-form/contact-form';
+import { callContact } from '@/services/phone';
 import { useContactStore } from '@/stores/use-contactor-store';
 import type { Contact } from '@/types/contact';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
   useColorScheme,
   View,
-  Alert,
 } from 'react-native';
 import { callContact } from '@/services/phone';
 import { InfoCard } from '@/common/info-card/info-card';
@@ -41,10 +43,11 @@ export default function ContactDetailScreen() {
   if (!saved) {
     return (
       <>
-        <Stack.Title>Not found</Stack.Title>
-        <View style={styles.notFound}>
-          <Text style={styles.mutedText}>{`This contact doesn't exist.`}</Text>
-        </View>
+        <Stack.Title>Contact not found</Stack.Title>
+        <EmptyMessage
+          message="This contact does not exist"
+          viewStyle={styles.notFound}
+        />
       </>
     );
   }
@@ -134,9 +137,5 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  mutedText: {
-    color: placeholderText,
-    fontSize: 15,
   },
 });
