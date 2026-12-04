@@ -1,4 +1,9 @@
-import { Pressable, Text } from 'react-native';
+import {
+  Pressable,
+  Text,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import styles from './action-button.styles';
 
 // Variant must be one of these four strings
@@ -10,6 +15,7 @@ type ActionButtonProps = {
   variant?: ActionButtonVariant; // chooses the apperance / styling
   label?: string; // chooses the visible text
   disabled?: boolean;
+  style?: StyleProp<ViewStyle>; // extra layout from the parent, e.g. flex: 1 or full width
 };
 
 // This object provides a fallback label for every variant.
@@ -27,6 +33,7 @@ export function ActionButton({
   compact = false, // headerbuttons, can be changed to size later similar to variant
   label,
   disabled = false,
+  style,
 }: ActionButtonProps) {
   return (
     <Pressable
@@ -39,7 +46,8 @@ export function ActionButton({
         styles[variant],
         pressed && styles.pressed,
         compact && styles.compact,
-        disabled && { opacity: 0.5 },
+        disabled && styles.disabled,
+        style,
       ]}
     >
       <Text style={[styles.text, variant === 'default' && styles.defaultText]}>

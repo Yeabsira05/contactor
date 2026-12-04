@@ -1,22 +1,16 @@
 import { ActionButton } from '@/common/action-button/action-button';
 import { BaseModal } from '@/common/base-modal/base-modal';
 import { EmptyMessage } from '@/common/empty-message/empty-message';
+import { InfoCard } from '@/common/info-card/info-card';
 import { ContactAvatar } from '@/components/contacts/contact-avatar/contact-avatar';
 import { ContactForm } from '@/components/contacts/contact-form/contact-form';
+import { callContact } from '@/services/phone';
 import { useContactStore } from '@/stores/use-contactor-store';
 import type { Contact } from '@/types/contact';
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
-import {
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
-import { callContact } from '@/services/phone';
-import { InfoCard } from '@/common/info-card/info-card';
+import { Alert, ScrollView, Text, useColorScheme, View } from 'react-native';
+import styles from './contact-detail-view.styles';
 
 type ContactDetailViewProps = {
   uuid: string;
@@ -104,20 +98,6 @@ export function ContactDetailView({ uuid }: ContactDetailViewProps) {
       {/* a small, empty title, the name is shown big on the page itself */}
       <Stack.Title>{''}</Stack.Title>
 
-      {/* puts an "Edit" button in the top-right corner of the header */}
-      <Stack.Screen
-        options={{
-          headerRight: () => (
-            <ActionButton
-              label="Edit"
-              variant="edit"
-              compact
-              onPress={() => setIsEditing(true)}
-            />
-          ),
-        }}
-      />
-
       <ScrollView
         contentContainerStyle={styles.content}
         // stops the content from sliding under the see-through iOS header
@@ -128,14 +108,25 @@ export function ContactDetailView({ uuid }: ContactDetailViewProps) {
 
         <Text style={[styles.name, { color: textColor }]}>{contact.name}</Text>
         <InfoCard label="phone" value={contact.phoneNumber} />
-        <ActionButton label="📞" variant="create" onPress={handleCall} />
+        {/* main action: call, full width */}
+        <ActionButton
+          label="Call"
+          variant="create"
+          onPress={handleCall}
+          style={styles.fullWidth}
+        />
 
-        {/* red delete button at the bottom, asks for confirmation first */}
-        <View style={styles.deleteArea}>
+        {/* secondary actions side by side, like the wireframe */}
+        <View style={styles.actions}>
           <ActionButton
-            label="Delete contact"
+            variant="edit"
+            onPress={() => setIsEditing(true)}
+            style={styles.actionButton}
+          />
+          <ActionButton
             variant="delete"
             onPress={handleDelete}
+            style={styles.actionButton}
           />
         </View>
       </ScrollView>
@@ -154,26 +145,3 @@ export function ContactDetailView({ uuid }: ContactDetailViewProps) {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  content: {
-    alignItems: 'center', // centre everything horizontally
-    padding: 24,
-    gap: 16,
-  },
-  name: {
-    fontSize: 28,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-
-  notFound: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  deleteArea: {
-    alignSelf: 'stretch', // full width, like the phone card
-    marginTop: 16,
-  },
-});
