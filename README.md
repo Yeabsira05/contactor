@@ -1,6 +1,6 @@
 # Contactor 📇
 
-Repository: https://github.com/Yeabsira05/contactor
+Repository: https://github.com/yeabsiraassefa/contactor
 
 A mobile contact management application for iOS and Android built with React Native and Expo. Contacts and photos are stored locally on the device, with support for searching, editing, importing and calling contacts.
 
@@ -9,7 +9,7 @@ A mobile contact management application for iOS and Android built with React Nat
 | Name                     | GitHub                                         |
 | ------------------------ | ---------------------------------------------- |
 | Kormákur Örn Magnússon   | [@CoreMaker94](https://github.com/CoreMaker94) |
-| Yeabsira Tesfaye         | [@Yeabsira05](https://github.com/Yeabsira05)   |
+| Yeabsira Tesfaye         | [@yeabsiraassefa](https://github.com/yeabsiraassefa)   |
 | Sara Elísabet Jónsdóttir | [@SaraBeta](https://github.com/SaraBeta)       |
 
 ## Running the app
