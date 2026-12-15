@@ -2,10 +2,7 @@
 
 Repository: https://github.com/Yeabsira05/contactor
 
-> The native Contacts app has been wiped clean and nobody can find the source code.
-> Contactor is the replacement, at least for the time being.
-
-A contacts app for Android and iOS, built with **Expo (SDK 58)**, **Expo Router** and **Zustand**. Contacts are stored as JSON files on the device, so they survive a restart.
+A mobile contact management application for iOS and Android built with React Native and Expo. Contacts and photos are stored locally on the device, with support for searching, editing, importing and calling contacts.
 
 ## Group 10
 
